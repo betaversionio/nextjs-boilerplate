@@ -16,8 +16,8 @@
     Framework: Next.js 16
     Language: TypeScript 5
     Styling: Tailwind CSS 4
-    Runtime: Node.js 20
-    Package Manager: pnpm 9
+    Runtime: Node.js 24
+    Package Manager: pnpm 10
     Container: Docker
     Hosting: Vercel
     Version Control: Git

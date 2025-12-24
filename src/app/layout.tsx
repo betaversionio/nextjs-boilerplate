@@ -1,5 +1,7 @@
-import { ThemeProvider } from '@/components/shared/theme-provider';
+import { GoogleAnalytics } from '@/components/shared/google-analytics';
+import { OrganizationJsonLd, WebsiteJsonLd } from '@/components/shared/json-ld';
 import { siteConfig } from '@/config/site';
+import { Providers } from '@/providers';
 import '@/styles/globals.css';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
@@ -79,17 +81,12 @@ export default function RootLayout({
       <head>
         <link rel="canonical" href={siteConfig.url} />
         <link rel="author" href="/humans.txt" />
+        <OrganizationJsonLd />
+        <WebsiteJsonLd />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-          storageKey="app-theme"
-        >
-          {children}
-        </ThemeProvider>
+        <GoogleAnalytics />
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

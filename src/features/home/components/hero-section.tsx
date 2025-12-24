@@ -1,6 +1,6 @@
 'use client';
 
-import { ContainerTextFlip } from '@/components/aceternity';
+import { ContainerTextFlip } from '@/components/ui/aceternity';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { ArrowRight, Github } from 'lucide-react';

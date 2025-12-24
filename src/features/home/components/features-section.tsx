@@ -1,6 +1,6 @@
 'use client';
 
-import { GlowingEffect } from '@/components/aceternity';
+import { GlowingEffect } from '@/components/ui/aceternity';
 import { motion } from 'framer-motion';
 import { Blocks, Code2, Rocket, Shield, Zap } from 'lucide-react';
 
