@@ -1,45 +1,52 @@
+import { siteConfig } from '@/config/site';
+import {
+  HashRoutes,
+  LegalRoutes,
+  PublicRoutes,
+} from '@/routes';
+
 export const mainNav = [
   {
     title: 'Features',
-    href: '#features',
+    href: HashRoutes.FEATURES,
   },
   {
     title: 'Docs',
-    href: '/docs',
+    href: PublicRoutes.DOCS,
   },
   {
     title: 'Pricing',
-    href: '/pricing',
+    href: PublicRoutes.PRICING,
   },
   {
     title: 'Blog',
-    href: '/blog',
+    href: PublicRoutes.BLOG,
   },
 ] as const;
 
 export const footerLinks = {
   product: [
-    { title: 'Features', href: '#features' },
-    { title: 'Documentation', href: '/docs' },
-    { title: 'Pricing', href: '/pricing' },
-    { title: 'Changelog', href: '/changelog' },
+    { title: 'Features', href: HashRoutes.FEATURES },
+    { title: 'Documentation', href: PublicRoutes.DOCS },
+    { title: 'Pricing', href: PublicRoutes.PRICING },
+    { title: 'Changelog', href: PublicRoutes.CHANGELOG },
   ],
   company: [
-    { title: 'About', href: '/about' },
-    { title: 'Blog', href: '/blog' },
-    { title: 'Careers', href: '/careers' },
-    { title: 'Contact', href: '/contact' },
+    { title: 'About', href: PublicRoutes.ABOUT },
+    { title: 'Blog', href: PublicRoutes.BLOG },
+    { title: 'Careers', href: PublicRoutes.CAREERS },
+    { title: 'Contact', href: PublicRoutes.CONTACT },
   ],
   resources: [
-    { title: 'Community', href: '/community' },
-    { title: 'GitHub', href: 'https://github.com/betaversionio/nextjs-boilerplate' },
-    { title: 'Support', href: '/support' },
-    { title: 'Status', href: '/status' },
+    { title: 'Community', href: PublicRoutes.COMMUNITY },
+    { title: 'GitHub', href: siteConfig.links.github },
+    { title: 'Support', href: PublicRoutes.SUPPORT },
+    { title: 'Status', href: PublicRoutes.STATUS },
   ],
   legal: [
-    { title: 'Privacy', href: '/privacy' },
-    { title: 'Terms', href: '/terms' },
-    { title: 'Security', href: '/security' },
-    { title: 'License', href: '/license' },
+    { title: 'Privacy', href: LegalRoutes.PRIVACY },
+    { title: 'Terms', href: LegalRoutes.TERMS },
+    { title: 'Security', href: LegalRoutes.SECURITY },
+    { title: 'License', href: LegalRoutes.LICENSE },
   ],
 } as const;

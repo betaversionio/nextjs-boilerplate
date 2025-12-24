@@ -1,15 +1,16 @@
 'use client';
 
-import { Logo } from '@/components/layout/logo';
-import { ThemeToggle } from '@/components/layout/theme-toggle';
+import { Brand } from '@/components/shared/brand';
+import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { mainNav } from '@/config/navigation';
+import { AuthRoutes, HashRoutes } from '@/routes';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-export function Navigation() {
+export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -34,12 +35,7 @@ export function Navigation() {
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <Logo className="h-12 w-12 text-neutral-900 dark:text-white" />
-          <span className="text-lg font-semibold text-neutral-900 dark:text-white">
-            BetaVersion.IO
-          </span>
-        </Link>
+        <Brand />
 
         {/* Nav links aligned after brand */}
         <div className="hidden flex-1 items-center justify-start gap-1 md:flex md:pl-6">
@@ -68,7 +64,7 @@ export function Navigation() {
           <ThemeToggle />
 
           <Link
-            href="#"
+            href={AuthRoutes.LOGIN}
             className="hidden px-3 text-sm text-neutral-600 transition-colors hover:text-neutral-900 sm:block dark:text-neutral-300 dark:hover:text-white"
           >
             Sign in
@@ -78,7 +74,7 @@ export function Navigation() {
             className="h-9 rounded-lg bg-neutral-900 px-4 text-sm font-medium text-white shadow-lg transition-all hover:-translate-y-[1px] dark:bg-white dark:text-neutral-900"
             asChild
           >
-            <Link href="#cta">Get Started</Link>
+            <Link href={HashRoutes.CTA}>Get Started</Link>
           </Button>
         </div>
       </nav>
@@ -99,13 +95,13 @@ export function Navigation() {
             ))}
             <div className="flex flex-col gap-2 pt-4">
               <Button variant="ghost" className="w-full" asChild>
-                <Link href="/login">Sign in</Link>
+                <Link href={AuthRoutes.LOGIN}>Sign in</Link>
               </Button>
               <Button
                 className="w-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
                 asChild
               >
-                <Link href="/signup">Get Started</Link>
+                <Link href={AuthRoutes.REGISTER}>Get Started</Link>
               </Button>
             </div>
           </div>

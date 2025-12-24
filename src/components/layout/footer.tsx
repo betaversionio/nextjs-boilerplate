@@ -1,33 +1,9 @@
+import { Brand } from '@/components/shared/brand';
 import { Separator } from '@/components/ui/separator';
+import { footerLinks } from '@/config/navigation';
+import { siteConfig } from '@/config/site';
 import { Github, Linkedin, Twitter } from 'lucide-react';
 import Link from 'next/link';
-
-const footerLinks = {
-  Product: [
-    { name: 'Features', href: '#features' },
-    { name: 'Documentation', href: '/docs' },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'Changelog', href: '/changelog' },
-  ],
-  Company: [
-    { name: 'About', href: '/about' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Careers', href: '/careers' },
-    { name: 'Contact', href: '/contact' },
-  ],
-  Resources: [
-    { name: 'Community', href: '/community' },
-    { name: 'GitHub', href: 'https://github.com/betaversionio/nextjs-boilerplate' },
-    { name: 'Support', href: '/support' },
-    { name: 'Status', href: '/status' },
-  ],
-  Legal: [
-    { name: 'Privacy', href: '/privacy' },
-    { name: 'Terms', href: '/terms' },
-    { name: 'Security', href: '/security' },
-    { name: 'License', href: '/license' },
-  ],
-};
 
 export function Footer() {
   return (
@@ -37,15 +13,11 @@ export function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <Link href="/" className="mb-4 inline-block text-xl font-bold">
-              BetaVersion.IO
-            </Link>
-            <p className="text-muted-foreground mb-4 text-sm">
-              Enterprise-grade Next.js platform for modern web development.
-            </p>
+            <Brand logoSize="md" className="mb-4" />
+            <p className="text-muted-foreground mb-4 text-sm">{siteConfig.description}</p>
             <div className="flex gap-4">
               <Link
-                href="https://github.com/betaversionio/nextjs-boilerplate"
+                href={siteConfig.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -54,7 +26,7 @@ export function Footer() {
                 <span className="sr-only">GitHub</span>
               </Link>
               <Link
-                href="https://twitter.com"
+                href={siteConfig.links.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -63,7 +35,7 @@ export function Footer() {
                 <span className="sr-only">Twitter</span>
               </Link>
               <Link
-                href="https://linkedin.com"
+                href={siteConfig.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -77,15 +49,15 @@ export function Footer() {
           {/* Links Columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="mb-4 text-sm font-semibold">{category}</h3>
+              <h3 className="mb-4 text-sm font-semibold capitalize">{category}</h3>
               <ul className="space-y-3">
                 {links.map((link) => (
-                  <li key={link.name}>
+                  <li key={link.title}>
                     <Link
                       href={link.href}
                       className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                     >
-                      {link.name}
+                      {link.title}
                     </Link>
                   </li>
                 ))}
@@ -98,7 +70,9 @@ export function Footer() {
 
         {/* Bottom Footer */}
         <div className="text-muted-foreground flex flex-col items-center justify-between gap-4 text-sm sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} BetaVersion.IO. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          </p>
           <p>
             Built with <span className="text-red-500">♥</span> using Next.js
           </p>
